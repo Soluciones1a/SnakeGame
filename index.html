@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culebrita Soluciones 1A</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Contenedor principal del juego -->
+    <div class="game-wrapper">
+        <!-- Tablero de puntuación en la parte superior -->
+        <div id="score-board">
+            <div class="score-display">
+                <span class="score-label">PUNTUACIÓN:</span>
+                <span id="current-score">0</span>
+            </div>
+            <div class="high-score-display">
+                <span class="high-score-label">MEJOR:</span>
+                <span id="high-score">0</span>
+            </div>
+        </div>
+
+        <!-- Contenedor del área de juego -->
+        <div class="game-container">
+            <!-- Canvas principal del juego -->
+            <canvas id="game-canvas" width="600" height="400"></canvas>
+            
+            <!-- Mensaje de Game Over -->
+            <div id="game-over-message" class="game-over-hidden">
+                <h2>¡GAME OVER!</h2>
+                <p>Puntuación Final: <span id="final-score">0</span></p>
+                <p class="restart-info">Reiniciando automáticamente...</p>
+            </div>
+        </div>
+
+        <!-- Controles del juego -->
+        <div class="controls-info">
+            <p>Usa las flechas del teclado para mover la culebrita</p>
+            <div class="arrow-keys">
+                <div class="arrow-key">↑</div>
+                <div class="arrow-key">↓</div>
+                <div class="arrow-key">←</div>
+                <div class="arrow-key">→</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor para los aviones de fondo -->
+    <div id="sky-container">
+        <!-- Los aviones se generarán dinámicamente aquí -->
+    </div>
+
+    <!-- Script principal del juego -->
+    <script src="script.js"></script>
+</body>
+</html>

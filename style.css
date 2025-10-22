@@ -1,0 +1,297 @@
+/* Reset y configuración base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configuración del cuerpo con fondo cyberpunk */
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 50%, #000066 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Contenedor principal del juego */
+.game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+    z-index: 10;
+}
+
+/* Tablero de puntuación con estilo neón */
+#score-board {
+    display: flex;
+    justify-content: space-between;
+    width: 600px;
+    background: rgba(0, 255, 255, 0.1);
+    border: 2px solid #00ffff;
+    border-radius: 10px;
+    padding: 15px 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px #00ffff, inset 0 0 20px rgba(0, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.score-display, .high-score-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.score-label, .high-score-label {
+    font-size: 0.9rem;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+#current-score, #high-score {
+    font-size: 1.5rem;
+    color: #00ff00;
+    text-shadow: 0 0 15px #00ff00;
+    font-weight: 900;
+}
+
+/* Contenedor del juego centrado */
+.game-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Canvas del juego con borde neón */
+#game-canvas {
+    background: linear-gradient(45deg, #000011, #000033);
+    border: 3px solid #00ffff;
+    border-radius: 15px;
+    box-shadow: 
+        0 0 30px #00ffff,
+        inset 0 0 30px rgba(0, 255, 255, 0.1);
+    position: relative;
+    z-index: 5;
+}
+
+/* Mensaje de Game Over con efectos neón */
+#game-over-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    border: 2px solid #ff0044;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    z-index: 15;
+    box-shadow: 0 0 40px #ff0044;
+    backdrop-filter: blur(15px);
+}
+
+.game-over-hidden {
+    display: none;
+}
+
+#game-over-message h2 {
+    color: #ff0044;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px #ff0044;
+    animation: pulse 1s infinite alternate;
+}
+
+#game-over-message p {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin: 10px 0;
+    text-shadow: 0 0 10px #ffffff;
+}
+
+#final-score {
+    color: #00ff00;
+    font-weight: bold;
+    text-shadow: 0 0 15px #00ff00;
+}
+
+.restart-info {
+    color: #00ffff;
+    font-size: 1rem;
+    animation: blink 1s infinite;
+}
+
+/* Animaciones */
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    100% { transform: translate(-50%, -50%) scale(1.05); }
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.3; }
+}
+
+/* Información de controles */
+.controls-info {
+    margin-top: 20px;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 0 10px #ffffff;
+}
+
+.controls-info p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #00ffff;
+}
+
+.arrow-keys {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.arrow-key {
+    background: rgba(0, 255, 255, 0.2);
+    border: 2px solid #00ffff;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+/* Contenedor de aviones de fondo */
+#sky-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Estilos para los aviones */
+.airplane {
+    position: absolute;
+    color: rgba(0, 255, 255, 0.3);
+    font-size: 2.5rem;
+    animation: flyAcross 20s linear infinite;
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.3));
+}
+
+/* Animación de vuelo de los aviones */
+@keyframes flyAcross {
+    0% {
+        left: -100px;
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+    50% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    75% {
+        transform: translateY(10px) rotate(-2deg);
+    }
+    100% {
+        left: 100vw;
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+/* Variaciones de aviones con diferentes alturas y velocidades */
+.airplane:nth-child(1) {
+    top: 15%;
+    animation-duration: 25s;
+    animation-delay: 0s;
+    font-size: 2rem;
+}
+
+.airplane:nth-child(2) {
+    top: 35%;
+    animation-duration: 30s;
+    animation-delay: 5s;
+    font-size: 3rem;
+}
+
+.airplane:nth-child(3) {
+    top: 55%;
+    animation-duration: 20s;
+    animation-delay: 10s;
+    font-size: 2.2rem;
+}
+
+.airplane:nth-child(4) {
+    top: 75%;
+    animation-duration: 35s;
+    animation-delay: 15s;
+    font-size: 2.8rem;
+}
+
+.airplane:nth-child(5) {
+    top: 25%;
+    animation-duration: 28s;
+    animation-delay: 8s;
+    font-size: 2.3rem;
+}
+
+/* Efectos de partículas de fondo */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 255, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, rgba(255, 0, 255, 0.05) 0%, transparent 50%);
+    z-index: 0;
+    animation: backgroundShift 20s ease-in-out infinite;
+}
+
+@keyframes backgroundShift {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+/* Responsive design para pantallas más pequeñas */
+@media (max-width: 768px) {
+    #score-board {
+        width: 90%;
+        max-width: 500px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    #game-canvas {
+        width: 90vw;
+        max-width: 500px;
+        height: auto;
+    }
+    
+    .game-wrapper {
+        padding: 10px;
+    }
+    
+    .airplane {
+        font-size: 1.5rem;
+    }
+}
